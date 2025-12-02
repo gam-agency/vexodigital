@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp Bonos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src='https://connect.facebook.net/en_US/fbevents.js';
+    s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script');
+    fbq('init', '829435379954190');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=829435379954190&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- End Meta Pixel Code -->
+<style>
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  color: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  background-color:#000;
+  background-image: url('doodle-fondo.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+}
+header {
+  margin-top: 20px;
+  text-align: center;
+}
+.logo-circle{
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  overflow: hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin: 0 auto 10px;
+  border:4px solid #00c853;
+  box-shadow:0 0 15px rgba(0,0,0,0.25);
+}
+.logo-circle img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.whatsapp-logo{
+  width:60px;
+  margin:10px 0;
+}
+hr{
+  width:100%;
+  border:none;
+  border-top:1px solid #ddd;
+  margin:20px 0;
+}
+.verified{
+  text-align:center;
+  margin-top:10px;
+}
+.verified h2{
+  font-size:22px;
+  margin:10px 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  color:#ffffff;
+}
+.verified-logo{
+  width:20px;
+  height:20px;
+  object-fit:contain;
+}
+.green{
+  color:#7CFFC4;
+  font-weight:700;
+  font-size:18px;
+}
+.message{
+  background:#000;
+  color:#fff;
+  padding:18px;
+  border-radius:12px;
+  margin:20px 0;
+  font-size:16px;
+  font-weight:500;
+  text-align:center;
+}
+.mensaje-bono{
+  background:#fff3cd;
+  border:1px solid #ffeeba;
+  padding:14px;
+  border-radius:10px;
+  margin-bottom:18px;
+  font-weight:600;
+  color:#856404;
+  font-size:16px;
+  text-align:center;
+}
+.whatsapp-button{
+  background:linear-gradient(135deg,#00e676,#1de9b6);
+  color:white;
+  padding:20px 34px;
+  border-radius:45px;
+  font-weight:bold;
+  text-decoration:none;
+  display:inline-block;
+  font-size:18px;
+  box-shadow:0 0 15px #25d366;
+  text-align:center;
+  transition:transform .2s, box-shadow .2s;
+  animation: pulseWpp 1.8s infinite ease-in-out;
+}
+.whatsapp-button:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 25px #00ff99;
+}
+.clientes{
+  background-color:#00c9a7;
+  color:white;
+  padding:12px 20px;
+  border-radius:30px;
+  font-weight:600;
+  margin:14px 0;
+  text-align:center;
+}
+.slots {
+  margin-top: 4px;
+  margin-bottom: 8px;
+  padding: 6px 12px;
+  background: #ffffffcc;
+  border-radius: 999px;
+  font-size: 13px;
+  text-align: center;
+  max-width: 320px;
+  color: #444;
+}
+.trustpilot{
+  font-size:14px;
+  padding:10px;
+  border:1px dashed #aaa;
+  border-radius:10px;
+  margin-bottom:10px;
+  text-align:center;
+  background:#ffffffaa;
+}
+.trustpilot img{
+  margin-top:5px;
+  max-width:130px;
+}
+.reviews {
+  max-width: 500px;
+  width: 100%;
+  margin: 10px auto 90px auto;
+}
+.reviews h3 {
+  text-align: center;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+.review-card {
+  background: #ffffffdd;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  font-size: 14px;
+}
+.review-card.featured {
+  border: 1px solid #00c853;
+  box-shadow: 0 3px 10px rgba(0, 200, 83, 0.25);
+}
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.review-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.review-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.review-name {
+  color: #333;
+}
+.review-stars {
+  color: #f5a623;
+}
+.review-text {
+  margin: 0 0 6px 0;
+  line-height: 1.4;
+}
+.review-meta {
+  font-size: 12px;
+  color: #666;
+}
+.footer{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  background:linear-gradient(to right,#00d084,#25d366);
+  color:white;
+  text-align:center;
+  padding:12px;
+  font-weight:bold;
+  font-size:15px;
+}
+.notificacion{
+  position:fixed;
+  bottom:110px;
+  left:10px;
+  background:#000;
+  color:#fff;
+  padding:8px 12px;
+  border-radius:10px;
+  font-size:11px;
+  display:flex;
+  align-items:center;
+  box-shadow:0 2px 8px rgba(0,0,0,0.25);
+  max-width:260px;
+  z-index:9999;
+  animation: fadeinout 6s 1;
+}
+@keyframes fadeinout{
+  0%{opacity:0;transform:translateY(10px);}
+  10%,90%{opacity:1;transform:translateY(0);}
+  100%{opacity:0;transform:translateY(10px);}
+}
+.xpo-img-wrap img{
+  width:36px;
+  height:36px;
+  border-radius:8px;
+  margin-right:8px;
+  object-fit:cover;
+}
+.xpo-col{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.xpo-notification-name{
+  font-weight:700;
+  font-size:12px;
+}
+.xpo-notification-product{
+  font-size:11px;
+}
+.xpo-location{
+  font-size:10px;
+  color:#ccc;
+}
+@keyframes pulseWpp {
+  0% { transform: scale(1); box-shadow: 0 0 15px rgba(37, 211, 102, 0.4); }
+  50% { transform: scale(1.05); box-shadow: 0 0 25px rgba(37, 211, 102, 0.7); }
+  100% { transform: scale(1); box-shadow: 0 0 15px rgba(37, 211, 102, 0.4); }
+}
+@media(max-width:600px){
+  .message,.mensaje-bono,.clientes,.whatsapp-button{font-size:15px;padding:14px;}
+  .footer{font-size:13px;}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo-circle">
+    <img src="https://i.pinimg.com/736x/80/15/fc/8015fc04c450919a6d8a5d5bd74ca6a5.jpg" alt="Ganamos jugando">
+  </div>
+  <img class="whatsapp-logo" src="https://upload.wikimedia.org/wikipedia/commons/5/5e/WhatsApp_icon.png" alt="WhatsApp Logo">
+</header>
+<hr>
+<section class="verified">
+  <h2>
+    ✅ Plataforma Verificada
+    <img
+      class="verified-logo"
+      alt="Verificado"
+      src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='12' fill='%2300c853'/><path d='M10.2 15.3l-3-3 1.4-1.4 1.6 1.6 4.2-4.2 1.4 1.4-5.6 5.6z' fill='white'/></svg>"
+    >
+  </h2>
+  <p class="green">💸 Bono activo: ¡bonificamos un 50% tu carga!</p>
+</section>
+<div class="message">
+  Te estamos conectando con nuestro equipo vía WhatsApp.
+</div>
+<div class="mensaje-bono">
+  💥 Si cargas $1000 te cargamos $1500 💥<br/>
+  🎯 ¡Bonificamos un 50% tu carga, aprovechá tu bono del 50%!
+</div>
+<a class="whatsapp-button" href="#" target="_blank">
+  📲 ¡QUIERO MI BONO DEL 50%!
+</a>
+<div class="clientes">
+  👥 +10.000 JUGADORES GANANDO 💰
+</div>
+<div class="slots" id="slots-text">
+  ⚠️ Quedan 37 plazas con bono del 50% hoy
+</div>
+<div class="trustpilot">
+  "Excelente" ⭐⭐⭐⭐⭐ Calificación 4.9/5<br/>
+  <img src="https://logowik.com/content/uploads/images/trustpilot-stars9095.jpg" alt="Trustpilot" />
+</div>
+<section class="reviews">
+  <h3>🗣️ Opiniones de jugadores reales</h3>
+  <div class="review-card featured">
+    <div class="review-header">
+      <div class="review-header-left">
+        <img class="review-avatar" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Foto Cristian">
+        <span class="review-name">Cristian Godoy</span>
+      </div>
+      <span class="review-stars">⭐⭐⭐⭐⭐</span>
+    </div>
+    <p class="review-text">
+      “Te la hago corta, ¿tenés dudas? Andá a su Instagram y redes. A diferencia de los anuncios truchos que ves, esta gente está hace años y lo podés comprobar en las redes.”
+    </p>
+    <span class="review-meta">📍 Argentina • Referencias comprobables en redes</span>
+  </div>
+  <div class="review-card">
+    <div class="review-header">
+      <div class="review-header-left">
+        <img class="review-avatar" src="https://randomuser.me/api/portraits/women/45.jpg" alt="Foto Agustina">
+        <span class="review-name">Agustín Romero</span>
+      </div>
+      <span class="review-stars">⭐⭐⭐⭐⭐</span>
+    </div>
+    <p class="review-text">
+      “100% recomendable, premios sin límites y lo mejor es que tienen referencias comprobables en Instagram.”
+    </p>
+    <span class="review-meta">📍 Mendoza • Jugador activo</span>
+  </div>
+  <div class="review-card">
+    <div class="review-header">
+      <div class="review-header-left">
+        <img class="review-avatar" src="https://randomuser.me/api/portraits/women/12.jpg" alt="Foto María">
+        <span class="review-name">María Peirano</span>
+      </div>
+      <span class="review-stars">⭐⭐⭐⭐⭐</span>
+    </div>
+    <p class="review-text">
+      “Cargá sin dudar hermano, juego hace más de 3 años.”
+    </p>
+    <span class="review-meta">📍 Córdoba • +3 años recargando</span>
+  </div>
+  <div class="review-card">
+    <div class="review-header">
+      <div class="review-header-left">
+        <img class="review-avatar" src="https://randomuser.me/api/portraits/men/58.jpg" alt="Foto Julián">
+        <span class="review-name">Julián Montaño</span>
+      </div>
+      <span class="review-stars">⭐⭐⭐⭐⭐</span>
+    </div>
+    <p class="review-text">
+      “Son excelentes, soporte siempre y están ante cualquier inconveniente.”
+    </p>
+    <span class="review-meta">📍 Buenos Aires • Soporte siempre disponible</span>
+  </div>
+</section>
+<div class="notificacion" id="notificacion">
+  <div class="xpo-img-wrap">
+    <img id="noti-img" src="https://images.pexels.com/photos/1796794/pexels-photo-1796794.jpeg?auto=compress&cs=tinysrgb&w=80" alt="slot" />
+  </div>
+  <div class="xpo-col">
+    <div class="xpo-notification-name" id="noti-text"></div>
+    <div class="xpo-notification-product" id="noti-product">🎁 Premio PAGADO</div>
+    <div class="xpo-location" id="noti-location">Argentina • hace minutos</div>
+  </div>
+</div>
+<div class="footer">
+ 🎁 ¡50% DE BONIFICACIÓN ACTIVADO!
+</div>
+<script>
+// NOTIFICACIONES
+const premiosConfig = [
+  { nombre: "Laura",     apellido: "Gómez",    base: 76543,   ciudad: "Córdoba",        imagen: "https://images.pexels.com/photos/1796794/pexels-photo-1796794.jpeg?auto=compress&cs=tinysrgb&w=80" },
+  { nombre: "Carlos",    apellido: "Pérez",    base: 1473987, ciudad: "Buenos Aires",   imagen: "https://images.pexels.com/photos/1871508/pexels-photo-1871508.jpeg?auto=compress&cs=tinysrgb&w=80" },
+  { nombre: "María",     apellido: "Luna",     base: 108000,  ciudad: "San Juan",       imagen: "https://images.pexels.com/photos/920024/pexels-photo-920024.jpeg?auto=compress&cs=tinysrgb&w=80" },
+  { nombre: "Sofía",     apellido: "Ríos",     base: 451000,  ciudad: "Mendoza",        imagen: "https://images.pexels.com/photos/3279695/pexels-photo-3279695.jpeg?auto=compress&cs=tinysrgb&w=80" },
+  { nombre: "Pedro",     apellido: "Álvarez",  base: 72300,   ciudad: "Salta",          imagen: "https://images.pexels.com/photos/3401303/pexels-photo-3401303.jpeg?auto=compress&cs=tinysrgb&w=80" },
+  { nombre: "Ana",       apellido: "Ramírez",  base: 51489,   ciudad: "Neuquén",        imagen: "https://images.pexels.com/photos/1796793/pexels-photo-1796793.jpeg?auto=compress&cs=tinysrgb&w=80" },
+  { nombre: "Nicolás",   apellido: "Ortiz",    base: 12400,   ciudad: "La Plata",       imagen: "https://images.pexels.com/photos/3279685/pexels-photo-3279685.jpeg?auto=compress&cs=tinysrgb&w=80" },
+  { nombre: "Rocío",     apellido: "Molina",   base: 200000,  ciudad: "Rosario",        imagen: "https://images.pexels.com/photos/3279693/pexels-photo-3279693.jpeg?auto=compress&cs=tinysrgb&w=80" },
+  { nombre: "Federico",  apellido: "Duarte",   base: 32000,   ciudad: "Tucumán",        imagen: "https://images.pexels.com/photos/1871503/pexels-photo-1871503.jpeg?auto=compress&cs=tinysrgb&w=80" },
+  { nombre: "Valentina", apellido: "Suárez",   base: 67981,   ciudad: "Mar del Plata",  imagen: "https://images.pexels.com/photos/920220/pexels-photo-920220.jpeg?auto=compress&cs=tinysrgb&w=80" }
+];
+function formatearMonto(valor) {
+  return "$" + new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 }).format(valor);
+}
+function generarTiempoTexto() {
+  const minutos = Math.floor(Math.random() * 40) + 5;
+  return `hace ${minutos} minutos`;
+}
+let indicePremio = 0;
+function reiniciarAnimacion() {
+  const noti = document.getElementById("notificacion");
+  if (!noti) return;
+  noti.style.animation = "none";
+  void noti.offsetHeight;
+  noti.style.animation = "fadeinout 6s 1";
+}
+function actualizarNotificacion() {
+  const notiWrap = document.getElementById("notificacion");
+  if (indicePremio >= premiosConfig.length) {
+    if (notiWrap) notiWrap.style.display = "none";
+    return;
+  }
+  const data = premiosConfig[indicePremio];
+  const min = Math.round(data.base * 0.9);
+  const max = Math.round(data.base * 1.1);
+  const montoAleatorio = Math.floor(Math.random() * (max - min + 1)) + min;
+  const montoFormateado = formatearMonto(montoAleatorio);
+  const tiempoTexto = generarTiempoTexto();
+  const notiText   = document.getElementById("noti-text");
+  const notiImg    = document.getElementById("noti-img");
+  const notiLoc    = document.getElementById("noti-location");
+  const notiProd   = document.getElementById("noti-product");
+  if (notiText) {
+    notiText.innerHTML =
+      `<strong>${data.nombre} ${data.apellido}</strong><br />
+       🎁 Premio ${montoFormateado}`;
+  }
+  if (notiImg) {
+    notiImg.src = data.imagen;
+  }
+  if (notiLoc) {
+    notiLoc.textContent = `${data.ciudad} • ${tiempoTexto}`;
+  }
+  if (notiProd) {
+    notiProd.textContent = "🎰 Premio PAGADO";
+  }
+  reiniciarAnimacion();
+  indicePremio++;
+}
+function lanzarNotificacionesSecuenciales() {
+  actualizarNotificacion();
+  if (indicePremio < premiosConfig.length) {
+    setTimeout(lanzarNotificacionesSecuenciales, 10000);
+  }
+}
+lanzarNotificacionesSecuenciales();
+// CONTADOR
+let plazas = 37;
+function actualizarPlazas() {
+  const el = document.getElementById('slots-text');
+  if (!el) return;
+  if (plazas > 7 && Math.random() < 0.7) {
+    plazas--;
+  }
+  el.textContent = `⚠️ Quedan ${plazas} plazas con bono del 50% hoy`;
+  const nextDelay = 4000 + Math.random() * 4000;
+  setTimeout(actualizarPlazas, nextDelay);
+}
+actualizarPlazas();
+// WHATSAPP
+function generarTicket() {
+  const prefijo = 'TC-';
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  let ale = '';
+  for (let i = 0; i < 10; i++) {
+    ale += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  const d = new Date();
+  const sufijo =
+    d.getFullYear().toString().slice(2) +
+    String(d.getMonth() + 1).padStart(2, '0') +
+    String(d.getDate()).padStart(2, '0') +
+    String(d.getHours()).padStart(2, '0') +
+    String(d.getMinutes()).padStart(2, '0');
+  return prefijo + ale + sufijo;
+}
+(function() {
+  const btn = document.querySelector('.whatsapp-button');
+  const phone = '5492604382569';
+  btn.addEventListener('click', function() {
+    const ticket = generarTicket();
+    const message =
+      "Hola, quiero mi 50% 🔥%0A" +
+      "Mi código de promoción es: " + ticket;
+    btn.href = 'https://wa.me/' + phone + '?text=' + message;
+  });
+})();
+(function() {
+  const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (!isMobile) return;
+  function bloquear(e) {
+    e.preventDefault();
+    alert("⚠️ Contenido protegido. Comunicate con soporte si necesitás información.");
+  }
+  document.addEventListener('contextmenu', bloquear);
+  document.addEventListener('selectstart', bloquear);
+  document.addEventListener('copy', bloquear);
+  document.addEventListener('cut', bloquear);
+})();
+</script>
+</body>
+</html>
